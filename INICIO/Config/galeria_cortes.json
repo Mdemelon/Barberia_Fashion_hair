@@ -1,0 +1,26 @@
+[
+    {
+        "nombre": "Corte clasico",
+        "img": "..\/Assets\/img\/galeria\/corte_0_1778689713.png"
+    },
+    {
+        "nombre": "Fade Alto",
+        "img": "..\/Assets\/img\/galeria\/corte_1_1778689967.png"
+    },
+    {
+        "nombre": "Base con Low fade",
+        "img": "..\/Assets\/img\/galeria\/corte_2_1778690109.png"
+    },
+    {
+        "nombre": "MidFade",
+        "img": "..\/Assets\/img\/galeria\/corte_3_1778690453.png"
+    },
+    {
+        "nombre": "Tinte",
+        "img": "..\/Assets\/img\/galeria\/corte_4_1778690531.png"
+    },
+    {
+        "nombre": "Highlights",
+        "img": "..\/Assets\/img\/galeria\/corte_5_1778690262.png"
+    }
+]

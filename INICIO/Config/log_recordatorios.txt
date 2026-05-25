@@ -1,0 +1,5 @@
+[2026-05-18 11:36:38] PHPMailer 1h exitoso para: juanessus760@gmail.com
+[2026-05-18 12:00:26] PHPMailer 1h exitoso para: Admin2@gmail.com
+[2026-05-18 12:00:33] PHPMailer 1h exitoso para: Admin2@gmail.com
+[2026-05-25 09:00:23] PHPMailer 1h exitoso para: Admin2@gmail.com
+[2026-05-25 09:00:26] PHPMailer 1h exitoso para: juanessus760@gmail.com

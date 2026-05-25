@@ -1,0 +1,143 @@
+/* Reset y Fuentes */
+:root {
+    --primary: #1a237e;
+    --secondary: #4f46e5;
+    --bg-light: #f8fafc;
+    --text-dark: #1e293b;
+    --white: #ffffff;
+}
+
+body {
+    background-color: var(--bg-light);
+    font-family: 'Lato', sans-serif;
+    color: var(--text-dark);
+    margin: 0;
+}
+
+/* Contenedor Principal */
+.contenido {
+    padding: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Cabecera optimizada */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 20px;
+}
+
+.header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    margin: 0;
+    color: var(--primary);
+}
+
+.header p {
+    max-width: 400px;
+    color: #64748b;
+    font-size: 1.1rem;
+    line-height: 1.4;
+}
+
+/* Layout de Tarjetas (Grid) */
+.grid-gestion {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr; /* El formulario a la izquierda, la tabla a la derecha */
+    gap: 30px;
+    align-items: start;
+}
+
+/* Estilo de Tarjetas (Surface Card) */
+.surface-card {
+    background: var(--white);
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.surface-card h3 {
+    margin-top: 0;
+    font-size: 1.3rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--primary);
+}
+
+/* Formulario */
+.form-group label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 8px;
+    transition: border-color 0.3s;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--secondary);
+}
+
+.button-primary {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    width: 100%;
+    transition: transform 0.2s, background 0.3s;
+}
+
+.button-primary:hover {
+    background: var(--secondary);
+    transform: translateY(-2px);
+}
+
+/* Tabla Moderna */
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 10px;
+}
+
+th {
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    color: #94a3b8;
+    padding: 10px 15px;
+}
+
+td {
+    background: #fdfdfd;
+    padding: 15px;
+    border-top: 1px solid #f1f5f9;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+td:first-child { border-left: 1px solid #f1f5f9; border-radius: 8px 0 0 8px; }
+td:last-child { border-right: 1px solid #f1f5f9; border-radius: 0 8px 8px 0; }
+
+.role-badge {
+    background: #e0e7ff;
+    color: #4338ca;
+    padding: 4px 12px;
+    border-radius: 99px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}

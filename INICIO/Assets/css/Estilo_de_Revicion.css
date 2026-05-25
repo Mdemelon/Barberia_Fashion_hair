@@ -1,0 +1,154 @@
+:root {
+    --azul-oscuro: #1a237e;
+    --azul-hover: #283593;
+    --blanco: #ffffff;
+    --gris-fondo: #f4f7f6;
+    --verde-exito: #2e7d32;
+    --rojo-error: #c62828;
+    --naranja-pendiente: #ef6c00;
+}
+
+body {
+    font-family: 'Lato', sans-serif;
+    background-color: var(--gris-fondo);
+    margin: 0;
+    padding: 20px;
+}
+
+.admin-container {
+    background: var(--blanco);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+h2 {
+    color: var(--azul-oscuro);
+    font-family: 'Playfair Display', serif;
+    text-align: center;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* Diseño de la Tabla */
+.tabla-admin {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+.tabla-admin thead tr {
+    background-color: var(--azul-oscuro);
+    color: var(--blanco);
+    text-align: left;
+}
+
+.tabla-admin th, .tabla-admin td {
+    padding: 15px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.tabla-admin tbody tr:hover {
+    background-color: #f1f3f9;
+}
+
+/* Badges de Estado */
+.badge {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    display: inline-block;
+    text-transform: capitalize;
+}
+
+.revision, .revicion {
+    background-color: #fff3e0;
+    color: var(--naranja-pendiente);
+}
+
+.confirmado {
+    background-color: #e8f5e9;
+    color: var(--verde-exito);
+}
+
+.cancelado {
+    background-color: #ffebee;
+    color: var(--rojo-error);
+}
+
+/* Estilo de los Botones de Acción */
+.btn-accion {
+    text-decoration: none;
+    font-size: 1.2rem;
+    margin: 0 8px;
+    transition: transform 0.2s;
+    display: inline-block;
+}
+
+.btn-accion:hover {
+    transform: scale(1.2);
+}
+
+.btn-confirmar { color: var(--verde-exito); }
+.btn-cancelar { color: var(--rojo-error); }
+
+.contenedor-buscador {
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: flex-end;
+        }
+        .formulario-buscador {
+            display: flex;
+            gap: 8px;
+            width: 100%;
+            max-width: 450px;
+        }
+        .input-busqueda {
+            flex-grow: 1;
+            padding: 10px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .input-busqueda:focus {
+            border-color: #1e3a8a;
+            box-shadow: 0 0 0 2px rgba(30, 58, 138, 0.1);
+        }
+        .btn-buscar {
+            background-color: #1e3a8a;
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: background-color 0.2s;
+        }
+        .btn-buscar:hover {
+            background-color: #172554;
+        }
+        .btn-limpiar {
+            background-color: #f1f5f9;
+            color: #64748b;
+            border: 1px solid #cbd5e1;
+            padding: 10px 12px;
+            border-radius: 6px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+        .btn-limpiar:hover {
+            background-color: #e2e8f0;
+            color: #334155;
+        }

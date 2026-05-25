@@ -1,0 +1,284 @@
+
+/* VARIABLES */
+:root {
+    --panel-blue: #1b2f84;
+    --panel-red: #d91f4e;
+    --page-bg: #f4f6fb;
+    --panel-border: #e8ebf4;
+    --panel-text: #1f2937;
+    --panel-muted: #6b7280;
+    --panel-shadow: 0 18px 38px rgba(31,41,55,0.08);
+}
+
+/* RESET */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Lato', sans-serif;
+    background: var(--page-bg);
+    color: var(--panel-text);
+}
+
+/* DASHBOARD */
+.dashboard {
+    display: grid;
+    grid-template-columns: 260px 1fr 260px;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+    background: rgba(255,255,255,0.9);
+    backdrop-filter: blur(12px);
+    padding: 25px 18px;
+    border-right: 1px solid var(--panel-border);
+    display: flex;
+    flex-direction: column;
+}
+
+/* LOGO */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--panel-border);
+}
+.logo img {
+    width: 60px;
+    height: 60px;
+}
+.logo h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 900;
+    color: var(--panel-blue);
+}
+
+/* MENÚ PRINCIPAL */
+.menu-title {
+    font-size: 1.2rem;
+    font-weight: 900;
+    margin: 18px 0 10px;
+    text-transform: uppercase;
+    color: var(--panel-blue);
+}
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+}
+.sidebar ul li {
+    margin-bottom: 8px;
+}
+.sidebar ul li a {
+    display: block;
+    padding: 12px 14px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 700;
+    color: #374151;
+    transition: 0.25s ease;
+}
+.sidebar ul li.activo a,
+.sidebar ul li a:hover {
+    background: var(--panel-blue);
+    color: #fff;
+}
+
+/* INFO */
+.info {
+    margin-top: auto;
+    font-size: .9rem;
+    color: var(--panel-muted);
+    padding: 10px 0;
+}
+
+/* ESTADO BARBERÍA */
+.estado {
+    margin-top: 20px;
+    padding: 16px;
+    border-radius: 12px;
+    background: var(--panel-red);
+    text-align: center;
+    color: #fff;
+}
+
+.estado.cerrado {
+    background: #6b7280;
+    box-shadow: 0 16px 26px rgba(107, 114, 128, 0.22);
+}
+.estado span {
+    display: block;
+    font-size: .9rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+.estado h3 {
+    margin-top: 6px;
+    font-size: 1.2rem;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+/* CONTENIDO */
+.contenido {
+    padding: 25px;
+}
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+.header h2 {
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--panel-blue);
+}
+.user {
+    background: #fff;
+    padding: 8px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--panel-border);
+    font-weight: 700;
+    color: var(--panel-blue);
+}
+
+/* CARDS */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 20px;
+}
+.card {
+    background: #fff;
+    padding: 20px;
+    border-radius: 16px;
+    border: 1px solid var(--panel-border);
+    text-align: center;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.05);
+}
+.card p {
+    font-size: .9rem;
+    color: var(--panel-muted);
+}
+.card h1 {
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--panel-blue);
+}
+
+/* TABLA */
+.tabla {
+    margin-top: 25px;
+}
+.tabla h3 {
+    font-size: 1.2rem;
+    font-weight: 900;
+    margin-bottom: 10px;
+    color: var(--panel-blue);
+}
+.tabla table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.tabla th, .tabla td {
+    border: 1px solid var(--panel-border);
+    padding: 10px;
+    text-align: center;
+}
+.tabla th {
+    background: var(--panel-blue);
+    color: #fff;
+}
+.confirmado {
+    color: green;
+    font-weight: 900;
+}
+
+/* RIGHT PANEL */
+.right {
+    background: rgba(255,255,255,0.9);
+    border-left: 1px solid var(--panel-border);
+    padding: 20px;
+}
+.barberos h3, .resenas h3 {
+    font-size: 1.2rem;
+    font-weight: 900;
+    margin-bottom: 10px;
+    color: var(--panel-blue);
+}
+.barbero {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+.barbero img {
+    width: 40px;
+    height: 40px;
+}
+.resenas p {
+    font-size: .9rem;
+    color: var(--panel-muted);
+}
+.resenas button {
+    margin-top: 10px;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 8px;
+    background: var(--panel-blue);
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+}
+.resenas button:hover {
+    background: #2f49d1;
+}
+
+.badge-estado {
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    display: inline-block;
+}
+
+/* Estado: Revicion (Naranja) */
+/* Estados en la tabla */
+/* Mejora para las etiquetas de estado */
+.badge {
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 0.9rem;
+    display: inline-block;
+}
+
+/* Fondo suave para Revicion */
+.revicion {
+    color: #ef6c00;
+    background-color: #fff3e0; /* Naranja muy claro */
+}
+
+/* Fondo suave para Confirmado */
+.confirmado {
+    color: #2e7d32;
+    background-color: #e8f5e9; /* Verde muy claro */
+}
+
+/* Efecto al pasar el mouse por el botón de editar */
+.btn-edit:hover {
+    color: #0d47a1;
+    transform: scale(1.1);
+    transition: all 0.2s ease-in-out;
+}
+
+/* Estilo para cuando la barbería esté cerrada */
+.estado-btn.cerrado {
+    background-color: #757575;
+    color: white;
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+}

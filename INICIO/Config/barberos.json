@@ -1,0 +1,26 @@
+[
+    {
+        "nombre": "Juan",
+        "en_turno": false
+    },
+    {
+        "nombre": "Pedro",
+        "en_turno": false
+    },
+    {
+        "nombre": "Mateo",
+        "en_turno": true
+    },
+    {
+        "nombre": "Luis",
+        "en_turno": false
+    },
+    {
+        "nombre": "kevin",
+        "en_turno": false
+    },
+    {
+        "nombre": "Carlos",
+        "en_turno": true
+    }
+]

@@ -1,0 +1,142 @@
+
+.galeria {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-top: 30px;
+}
+
+
+.card {
+    background: #ffffff;
+    border-radius: 15px;
+    padding: 15px;
+    border: 1px solid #e5e5e5;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    transition: 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+
+.card::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255,255,255,0.4), transparent);
+    top: -100%;
+    left: 0;
+    transition: 0.5s;
+}
+
+.card:hover::before {
+    top: 100%;
+}
+
+.card:hover {
+    transform: translateY(-8px) scale(1.02);
+}
+
+
+.img-container {
+    width: 100%;
+    aspect-ratio: 4/3;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #f0f0f0;
+    padding: 5px;
+}
+
+.img-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* 👈 CLAVE */
+    border-radius: 8px;
+    transition: 0.4s;
+}
+
+
+.card:hover img {
+    transform: scale(1.05);
+}
+
+
+.info {
+    text-align: center;
+    margin-top: 15px;
+}
+
+.info h3 {
+    font-size: 14px;
+    margin-bottom: 10px;
+    color: #111;
+}
+
+
+.info button {
+    background: #1d3557;
+    color: #fff;
+    border: none;
+    padding: 7px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.info button:hover {
+    background: #457b9d;
+}
+
+
+.card.red {
+    border-left: 5px solid #e63946;
+}
+
+.card.blue {
+    border-left: 5px solid #1d3557;
+}
+
+
+.decoracion {
+    width: 60px;
+    height: 4px;
+    background: #e63946;
+    margin: 10px 0 20px 0;
+    border-radius: 10px;
+}
+
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-img {
+    width: 30px;
+    height: 30px;
+}
+
+.main {
+    flex: 1;
+    padding: 30px;
+    background: linear-gradient(rgba(245,246,250,0.95), rgba(245,246,250,0.95)),
+                url('../img/imagen_logo.png');
+    background-size: 400px;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+
+@media (max-width: 900px) {
+    .galeria {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .galeria {
+        grid-template-columns: 1fr;
+    }
+}

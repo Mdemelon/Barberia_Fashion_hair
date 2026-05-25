@@ -1,0 +1,7 @@
+# Excluir archivo de conexión en cualquier subcarpeta
+**/Config/Conexion_de_todo.php
+Config/Conexion_de_todo.php
+
+# Archivos temporales o respaldos en cualquier subcarpeta
+**/Config/backup_fashion_hair*
+Config/backup_fashion_hair*
