@@ -33,15 +33,53 @@ $barberosActuales = obtener_barberos();
     <title>Gestión de Personal - Fashion Hair</title>
     <link rel="stylesheet" href="../Assets/css/Estilo_de_Agregar.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+    <style>
+        /* Estilos integrados para el botón de regresar */
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            border-bottom: 1px solid #f0f0f0;
+            padding-bottom: 15px;
+        }
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: #1d2b80;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 10px 18px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: background-color 0.3s, transform 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-back:hover {
+            background-color: #152063;
+            color: #ffffff;
+        }
+        .btn-back:active {
+            transform: scale(0.98);
+        }
+    </style>
 </head>
 <body>
     <div class="dashboard">
-        <!-- Sidebar (Opcional: Reutiliza el de sistema.php) -->
-        
-        <main class="contenido">
-            <div class="header">
-                <h1>Gestión de Personal</h1>
-                <p>Administra la lista oficial de barberos que aparecen en el sistema.</p>
+        <main class="contenido" style="padding: 40px; max-width: 1200px; margin: 0 auto;">
+            
+            <div class="header-container">
+                <div class="header-copy">
+                    <h1 style="margin: 0; font-size: 28px;">Gestión de Personal</h1>
+                    <p style="margin: 5px 0 0 0; color: #666;">Administra la lista oficial de barberos que aparecen en el sistema.</p>
+                </div>
+                <a href="sistema.php" class="btn-back">
+                    <i class="fas fa-arrow-left"></i> Regresar 
+                </a>
             </div>
             
             <?php if ($mensaje !== ""): ?>

@@ -47,7 +47,7 @@ $servicios = [
     [
         "nombre" => "Corte Clásico", 
         "descripcion" => "Corte tradicional a tijera o máquina, manteniendo proporciones clásicas. Ideal para un look formal, atemporal y fácil de peinar en el día a día.", 
-        "param" => "Corte clasico" // Agregado porque existe en tu tabla de citas
+        "param" => "Corte clasico"
     ],
     [
         "nombre" => "Corte de Pelo", 
@@ -55,7 +55,7 @@ $servicios = [
         "param" => "Corte de pelo"
     ],
     [
-        "nombre" => "Afeitado", 
+        "nombre" => "Afeitado Estándar", 
         "descripcion" => "Experiencia clásica de relajación. Preparamos tu piel con toalla caliente, aplicamos espuma y realizamos un afeitado a navaja libre.", 
         "param" => "Afeitado"
     ],
@@ -83,6 +83,26 @@ $servicios = [
         "nombre" => "Base", 
         "descripcion" => "Tratamiento de texturización permanente para lograr rizos definidos u ondas con movimiento natural. Incluye evaluación capilar.", 
         "param" => "Base"
+    ],
+    [
+        "nombre" => "Fade Alto", 
+        "descripcion" => "Desvanecido alto que inicia desde las sienes y la zona posterior alta, dejando los laterales muy cortos para un contraste marcado y moderno.", 
+        "param" => "Fade alto"
+    ],
+    [
+        "nombre" => "MidFade", 
+        "descripcion" => "Desvanecido medio balanceado. El degradado comienza justo arriba de las orejas, logrando una transición suave y versátil.", 
+        "param" => "Midfade"
+    ],
+    [
+        "nombre" => "Highlights", 
+        "descripcion" => "Efectos de iluminación o mechas distribuidas estratégicamente para aportar brillo, volumen visual y movimiento al cabello.", 
+        "param" => "Highlights"
+    ],
+    [
+        "nombre" => "Base con Low fade", 
+        "descripcion" => "Tratamiento de permanente combinado con un desvanecido bajo en los contornos para un estilo impecable, texturizado y vanguardista.", 
+        "param" => "Base con low fade"
     ]
 ];
 
@@ -188,19 +208,76 @@ $totalServicios = count($servicios);
         }
 
         @media print {
-            .sidebar, .btn-print, .header .user {
+            @page {
+                size: letter portrait; 
+                margin: 12mm; 
+            }
+
+            .sidebar, .btn-print, .header .user, .report-summary {
                 display: none !important;
             }
-            .dashboard {
-                display: block;
+
+            html, body {
+                font-size: 11px !important;
+                background: #fff !important;
+                color: #000 !important;
+                font-family: 'Lato', sans-serif;
             }
-            .contenido {
-                margin: 0;
-                padding: 0;
-                width: 100%;
+
+            .dashboard, .contenido {
+                display: block !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                width: 100% !important;
             }
+
             .surface-card {
-                box-shadow: none;
+                box-shadow: none !important;
+                border: none !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+
+            
+            .report-table {
+                box-shadow: none !important;
+                width: 100% !important;
+                border: 1px solid #ddd !important;
+            }
+
+            .report-table th, .report-table td {
+                padding: 6px 8px !important; 
+                font-size: 11px !important;
+                border-bottom: 1px solid #ddd !important;
+                border-right: 1px solid #f0f0f0 !important; 
+            }
+
+            .report-table th {
+                background-color: #f2f2f2 !important; 
+                color: #000 !important;
+            }
+
+            .report-table td.desc-col {
+                font-size: 10.5px !important;
+                line-height: 1.4 !important;
+                color: #333 !important;
+            }
+
+            .badge {
+                padding: 2px 6px !important;
+                font-size: 10px !important;
+                border-radius: 4px !important;
+                border: 1px solid #ccc !important; 
+            }
+
+            .header h1 {
+                font-size: 18px !important;
+                margin-bottom: 4px !important;
+            }
+
+            .header p {
+                font-size: 11px !important;
+                margin-bottom: 15px !important;
             }
         }
     </style>

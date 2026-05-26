@@ -165,11 +165,23 @@ if (!empty($fecha_seleccionada)) {
                                     <label for="servicio">Seleccionar servicio</label>
                                     <select id="servicio" name="servicio" required>
                                         <option value="">- Ninguno -</option>
-                                        <option value="Corte clasico" <?php echo $servicioSeleccionado === "Corte clasico" ? "selected" : ""; ?>>Corte clasico</option>
-                                        <option value="Corte de pelo" <?php echo $servicioSeleccionado === "Corte de pelo" ? "selected" : ""; ?>>Corte de pelo</option>
-                                        <option value="Corte de barba" <?php echo $servicioSeleccionado === "Corte de barba" ? "selected" : ""; ?>>Corte de barba</option>
-                                        <option value="Afeitado" <?php echo $servicioSeleccionado === "Afeitado" ? "selected" : ""; ?>>Afeitado</option>
-                                        <option value="Tinte" <?php echo $servicioSeleccionado === "Tinte" ? "selected" : ""; ?>>Tinte</option>
+                                        
+                                        <optgroup label="Cortes y Afeitados">
+                                            <option value="Corte clasico" <?php echo $servicioSeleccionado === "Corte clasico" ? "selected" : ""; ?>>Corte clásico</option>
+                                            <option value="Corte de pelo" <?php echo $servicioSeleccionado === "Corte de pelo" ? "selected" : ""; ?>>Corte de pelo</option>
+                                            <option value="Corte de barba" <?php echo $servicioSeleccionado === "Corte de barba" ? "selected" : ""; ?>>Corte de barba</option>
+                                            <option value="Corte de Ninos" <?php echo $servicioSeleccionado === "Corte de Ninos" ? "selected" : ""; ?>>Corte de Niños</option>
+                                            <option value="Afeitado Caracteristico" <?php echo $servicioSeleccionado === "Afeitado Caracteristico" ? "selected" : ""; ?>>Afeitado Característico</option>
+                                        </optgroup>
+
+                                        <optgroup label="Estilos y Colorimetría">
+                                            <option value="Fade Alto" <?php echo $servicioSeleccionado === "Fade Alto" ? "selected" : ""; ?>>Fade Alto</option>
+                                            <option value="MidFade" <?php echo $servicioSeleccionado === "MidFade" ? "selected" : ""; ?>>MidFade</option>
+                                            <option value="Tinte" <?php echo $servicioSeleccionado === "Tinte" ? "selected" : ""; ?>>Tinte</option>
+                                            <option value="Base" <?php echo $servicioSeleccionado === "Base" ? "selected" : ""; ?>>Base (Permanente)</option>
+                                            <option value="Base con Low fade" <?php echo $servicioSeleccionado === "Base con Low fade" ? "selected" : ""; ?>>Base con Low fade</option>
+                                            <option value="Highlights" <?php echo $servicioSeleccionado === "Highlights" ? "selected" : ""; ?>>Highlights (Luces)</option>
+                                        </optgroup>
                                     </select>
                                 </div>
 
@@ -196,26 +208,21 @@ if (!empty($fecha_seleccionada)) {
                                 <div class="form-group">
                                     <label for="hora">Hora de la cita</label>
                                     <select id="hora" name="hora" required style="padding: 13px 14px; border-radius: 14px; width: 100%; border: 1px solid #ccc; background-color: #fff;">
-                                        <option value=""> Seleciona una hora </option>
+                                        <option value=""> Selecciona una hora </option>
                                         <?php
-    
                                             $dia_semana = date('w', strtotime($fecha_seleccionada));
 
                                             if ($dia_semana == 0) {
-        // Domingo: 10:00 AM a 3:00 PM (Hora 10 a 14 para bloques de 1 hora)
                                                 $hora_inicio_tienda = 10;
                                                 $hora_fin_tienda = 14; 
                                             } else {
-        // Lunes a Sábado: 10:00 AM a 7:30 PM (Hora 10 a 19)
                                                 $hora_inicio_tienda = 10;
                                                 $hora_fin_tienda = 19;
                                             }
 
-    // 3. Generar los bloques de horarios permitidos
                                         for ($h = $hora_inicio_tienda; $h <= $hora_fin_tienda; $h++) {
                                             $horaInicio24 = str_pad($h, 2, '0', STR_PAD_LEFT) . ":00:00";
-        
-        // LÓGICA DE DETECCIÓN DE BLOQUEOS MANUALES (Se mantiene igual)
+                                        
                                              $esta_bloqueado = false;
                                                 foreach ($bloqueos as $blq) {
                                                  if ($blq['barberia'] === 'Todos' || $blq['barberia'] === $barbero_seleccionado) {
@@ -226,15 +233,13 @@ if (!empty($fecha_seleccionada)) {
                                         }
                                     }
 
-        // Formateo visual de 12 horas para el cliente
                                     $h12 = ($h % 12 == 0) ? 12 : $h % 12;
                                     $ampm = ($h < 12) ? 'AM' : 'PM';
-        
+                                        
                                     $hSiguiente = $h + 1;
                                     $h12Siguiente = ($hSiguiente % 12 == 0) ? 12 : $hSiguiente % 12;
                                     $ampmSiguiente = ($hSiguiente < 12 || $hSiguiente == 24) ? 'AM' : 'PM';
-        
-        // Ajuste especial para mostrar el último bloque del sábado (Hasta las 7:30 PM si se prefiere, o bloque completo 7-8 PM)
+                                        
                                     $texto_exhibicion = "{$h12}:00 {$ampm} - {$h12Siguiente}:00 {$ampmSiguiente}";
                                 if ($dia_semana != 0 && $h == 19) {
                                         $texto_exhibicion = "7:00 PM - 7:30 PM (Cierre)";
@@ -286,7 +291,6 @@ if (!empty($fecha_seleccionada)) {
         </aside>
     </div>
 
-
     <script>
     document.addEventListener("DOMContentLoaded", function() {
         const fechaInput = document.getElementById("fecha");
@@ -298,11 +302,9 @@ if (!empty($fecha_seleccionada)) {
             const barbero = encodeURIComponent(barberoSelect.value);
             const nombre = encodeURIComponent(nombreInput.value);
             
-            // Enviamos también el nombre para evitar que se limpie el campo al recargar
             window.location.href = `agendarcita.php?fecha=${fecha}&barbero=${barbero}&nombre=${nombre}`;
         }
 
-        // Detecta cambios en la fecha o en el barbero asignado
         fechaInput.addEventListener("change", refrescarHorarios);
         barberoSelect.addEventListener("change", refrescarHorarios);
     });

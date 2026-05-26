@@ -74,12 +74,20 @@ function calcularMonto($servicio) {
     if (empty($servicio)) return 150;
 
     $precios = [
-        'corte clasico'  => 150,
-        'corte de pelo'  => 150,
+        'corte de pelo' => 150,
+        'afeitado' => 140,
+        'afeitado estándar' => 140,
+        'afeitado estandar' => 140,
         'corte de barba' => 150,
-        'corte de niños' => 100,
-        'afeitado'       => 140,
-        'tinte'          => 250,
+        'corte de ninos' => 100,
+        'afeitado caracteristico' => 180,
+        'tinte' => 200,
+        'base' => 500,
+        'corte clasico' => 150,
+        'fade alto' => 160,
+        'base con low fade' => 550,
+        'midfade' => 160,
+        'highlights' => 250
     ];
 
     // Forzar la separación sin importar si el separador tiene espacios extras o no
@@ -317,10 +325,17 @@ function generarTabla($citas, $titulo) {
             <div class="selection-area">
                 <select id="serviceSelect" class="custom-select">
                     <option value="150">Corte de pelo — $150.00</option>
-                    <option value="140">Afeitado — $140.00</option>
+                    <option value="150">Corte clásico — $150.00</option>
+                    <option value="140">Afeitado estándar — $140.00</option>
+                    <option value="180">Afeitado característico — $180.00</option>
                     <option value="150">Corte de barba — $150.00</option>
                     <option value="100">Corte de niños — $100.00</option>
-                    <option value="250">Tinte — $250.00</option>
+                    <option value="160">Fade Alto — $160.00</option>
+                    <option value="160">MidFade — $160.00</option>
+                    <option value="200">Tinte — $200.00</option>
+                    <option value="250">Highlights — $250.00</option>
+                    <option value="500">Base — $500.00</option>
+                    <option value="550">Base con Low fade — $550.00</option>
                 </select>
                 <button class="btn-add-service" onclick="addServiceToList()">Agregar</button>
             </div>
@@ -374,12 +389,20 @@ function generarTabla($citas, $titulo) {
         container.innerHTML = '';
         
         const preciosMapa = {
-            'corte clasico': 150,
             'corte de pelo': 150,
-            'corte de barba': 150,
-            'corte de niños': 100,
             'afeitado': 140,
-            'tinte': 250
+            'afeitado estándar': 140,
+            'afeitado estandar': 140,
+            'corte de barba': 150,
+            'corte de ninos': 100,
+            'afeitado caracteristico': 180,
+            'tinte': 200,
+            'base': 500,
+            'corte clasico': 150,
+            'fade alto': 160,
+            'base con low fade': 550,
+            'midfade': 160,
+            'highlights': 250
         };
 
         let serviciosArray = servicioOriginal.split(',');

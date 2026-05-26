@@ -123,14 +123,52 @@ if (!empty($operacion_filtrada)) {
         .btn-clear:hover {
             color: #334155;
         }
+
+        /* Estilos optimizados para el botón de regresar */
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 15px;
+        }
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: #1d2b80; /* Azul oficial de tu plantilla */
+            color: #ffffff;
+            text-decoration: none;
+            padding: 10px 18px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+            transition: background-color 0.3s, transform 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-back:hover {
+            background-color: #152063; /* Variante oscura estética */
+            color: #ffffff;
+        }
+        .btn-back:active {
+            transform: scale(0.98);
+        }
     </style>
 </head>
 <body>
     <div class="dashboard">
         <main class="contenido">
-            <div class="header" style="margin-bottom: 30px; border-bottom: 2px solid #eee; padding-bottom: 15px;">
-                <h1><i class="fas fa-history"></i> Bitácora </h1>
-                <p>Historial de acciones realizadas por los administradores en <strong>Fashion Hair</strong>.</p>
+            
+            <div class="header-container">
+                <div class="header-copy">
+                    <h1 style="margin: 0;"><i class="fas fa-history"></i> Bitácora </h1>
+                    <p style="margin: 5px 0 0 0; color: #64748b;">Historial de acciones realizadas por los administradores en <strong>Fashion Hair</strong>.</p>
+                </div>
+                <a href="sistema.php" class="btn-back">
+                    <i class="fas fa-arrow-left"></i> Regresar
+                </a>
             </div>
 
             <form method="GET" action="" class="search-container">

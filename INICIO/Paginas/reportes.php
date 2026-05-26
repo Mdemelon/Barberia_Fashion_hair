@@ -28,6 +28,8 @@ $precios_servicios = [
     'Corte de pelo' => 150,
     'Corte de Pelo' => 150,
     'Afeitado' => 140,
+    'Afeitado estándar' => 140,
+    'Afeitado Estándar' => 140,
     'Corte de barba' => 150,
     'Corte de Barba' => 150,
     'Corte de ninos' => 100,
@@ -37,7 +39,15 @@ $precios_servicios = [
     'Tinte' => 200,
     'Base' => 500,
     'Corte clasico' => 150,
-    'Corte Clasico' => 150
+    'Corte Clasico' => 150,
+    'Fade Alto' => 160,
+    'Fade alto' => 160,
+    'Base con Low fade' => 550,
+    'Base con low fade' => 550,
+    'MidFade' => 160,
+    'Midfade' => 160,
+    'Highlights' => 250,
+    'highlights' => 250
 ];
 
 $query_barberos = "SELECT DISTINCT barberia FROM citas WHERE barberia IS NOT NULL AND barberia != '' AND barberia != '- Ninguno -' ORDER BY barberia";
@@ -206,6 +216,45 @@ foreach ($reportes as $reporte) {
             background-color: #fff3cd !important;
             color: #856404 !important;
             border: 1px solid #ffeeba;
+        }
+        @media print {
+
+        @page {
+        size: letter landscape; /* Fuerza tamaño Carta en horizontal */
+        margin: 10mm 10mm 10mm 10mm; /* Márgenes delgados para aprovechar la hoja */
+        }
+    
+            html, body {
+            font-size: 11px !important; /* Reduce el tamaño de letra de todo el documento */
+            background: #fff !important;
+            color: #000 !important;
+            }
+            .sidebar {
+                display: none !important;
+            }
+            .filtros-card {
+                display: none !important;
+            }
+            .estadisticas-grid {
+                display: none !important;
+            }
+            .panel-lateral {
+                display: none !important;
+            }
+            .tabla-acciones {
+                display: none !important;
+            }
+            .contenido, .dashboard, .reportes-contenido {
+                margin: 0 !important;
+                padding: 0 !important;
+                width: 100% !important;
+                display: block !important;
+            }
+            .tabla-card {
+                box-shadow: none !important;
+                border: none !important;
+                width: 100% !important;
+            }
         }
     </style>
 </head>

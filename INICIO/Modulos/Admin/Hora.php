@@ -68,16 +68,53 @@ if (!empty($fecha_seleccionada)) {
 <head>
     <meta charset="UTF-8">
     <title>Bloqueo de Horarios - Fashion Hair</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <style>
-        :root { --primary-color: #1a237e; --bg-color: #f8f9fa; --text-color: #333; }
+        :root { --primary-color: #1d2b80; --bg-color: #f8f9fa; --text-color: #333; }
         body { font-family: sans-serif; background-color: var(--bg-color); padding: 20px; }
-        .container { background: white; max-width: 500px; margin: 30px auto; padding: 30px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
-        h2 { text-align: center; color: var(--primary-color); margin-top: 0; }
+        .container { background: white; max-width: 550px; margin: 30px auto; padding: 30px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        
+        /* Contenedor flexible del título */
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 15px;
+        }
+        h2 { margin: 0; color: var(--primary-color); font-size: 1.5rem; }
+        
+        /* Botón Regresar con estilo oficial */
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--primary-color);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 9px 15px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: bold;
+            transition: background-color 0.3s, transform 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-back:hover {
+            background-color: #152063;
+            color: #ffffff;
+            text-decoration: none;
+        }
+        .btn-back:active {
+            transform: scale(0.98);
+        }
+
         .form-group { margin-bottom: 15px; }
         label { display: block; margin-bottom: 5px; font-weight: bold; color: #555; }
         input, select { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; }
-        button { width: 100%; padding: 12px; background-color: var(--primary-color); color: white; border: none; border-radius: 6px; font-size: 1em; cursor: pointer; font-weight: bold; }
-        button:hover { background-color: #0d1b60; }
+        button.btn-submit { width: 100%; padding: 12px; background-color: var(--primary-color); color: white; border: none; border-radius: 6px; font-size: 1em; cursor: pointer; font-weight: bold; }
+        button.btn-submit:hover { background-color: #152063; }
         .alerta { padding: 12px; margin-bottom: 20px; border-radius: 6px; text-align: center; font-weight: bold; }
         .alerta.success { background-color: #d4edda; color: #155724; }
         .alerta.error { background-color: #f8d7da; color: #721c24; }
@@ -86,7 +123,13 @@ if (!empty($fecha_seleccionada)) {
 <body>
 
 <div class="container">
-    <h2>Bloquear Horario Manualmente</h2>
+    
+    <div class="header-container">
+        <h2>Bloquear Horario</h2>
+        <a href="../../Paginas/sistema.php" class="btn-back">
+            <i class="fas fa-arrow-left"></i> Regresar 
+        </a>
+    </div>
     
     <?php if (!empty($mensaje)): ?>
         <div class="alerta <?php echo $tipo_mensaje; ?>">
@@ -98,7 +141,7 @@ if (!empty($fecha_seleccionada)) {
         <div class="form-group">
             <label for="barberia">¿A quién deseas bloquear?</label>
             <select id="barberia" name="barberia" required>
-                <option value="Todos"> Selecionar a todos los barberos  </option>
+                <option value="Todos"> Seleccionar a todos los barberos  </option>
                 <?php foreach ($barberosActuales as $b): ?>
                     <option value="<?php echo htmlspecialchars($b['nombre']); ?>"><?php echo htmlspecialchars($b['nombre']); ?></option>
                 <?php endforeach; ?> 
@@ -164,13 +207,12 @@ if (!empty($fecha_seleccionada)) {
             <input type="text" id="motivo" name="motivo" placeholder="Ej: Hora de comida o Curso">
         </div>
 
-        <button type="submit" name="aplicar_bloqueo">Aplicar Restricción</button>
+        <button type="submit" name="aplicar_bloqueo" class="btn-submit">Aplicar Restricción</button>
     </form>
 </div>
 
 <script>
 document.getElementById('fecha').addEventListener('change', function() {
-    
     const fecha = this.value;
     if(fecha) {
         window.location.href = `?fecha=${fecha}`;

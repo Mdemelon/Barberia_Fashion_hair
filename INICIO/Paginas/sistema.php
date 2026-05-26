@@ -275,11 +275,17 @@ $cortesGaleria = obtener_galeria_cortes();
                         </div>
 
                         <div class="quick-card">
-                            <h3>Restauracion</h3>
-                            <p>Accede a una restauracion controlada y centralizada para la operacion.</p>
-                            <div style="margin-top: 14px;">
-                                <a href="test.php" class="button-secondary">Restaurar</a>
-                            </div>
+                            <h3>Restauración</h3>
+                                <p>Selecciona un archivo de respaldo (.sql) desde tu equipo para restaurar la base de datos.</p>
+                                    <form action="../Config/Restauracion.php" method="POST" enctype="multipart/form-data" onsubmit="return confirm('¿Estás seguro de que deseas restaurar la base de datos? Esto reemplazará los datos actuales.');" style="margin-top: 14px;">
+                                <div class="form-group" style="margin-bottom: 12px;">
+                                    <input type="file" name="archivo_sql" accept=".sql" required style="font-size: 13px; width: 100%; border: 1px solid #eef0f2; padding: 6px; border-radius: 6px; background: #fafbfc;">
+                                </div>
+        
+                                <button type="submit" name="confirmar_restaurar" class="button-secondary button-block" style="text-align: center; justify-content: center; width: 100%;">
+                                    <i class="fas fa-upload"></i> Subir y Restaurar
+                                </button>
+                                </form>
                         </div>
                     </div>
 
